@@ -1,0 +1,28 @@
+{
+  "name": "browser-file-manager",
+  "version": "2.2.0",
+  "private": true,
+  "type": "module",
+  "description": "Vue 3 浏览器文件管理器：登录与多用户隔离、回收站、SQLite 元数据索引与分页、整个文件夹上传、移动/复制、多选流式打包下载、可替换存储后端、分片断点续传",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "dev": "concurrently -k -n server,web -c blue,green \"npm:dev:server\" \"npm:dev:web\"",
+    "dev:server": "node --disable-warning=ExperimentalWarning --watch server/index.js",
+    "dev:web": "vite",
+    "build": "vite build",
+    "start": "node --disable-warning=ExperimentalWarning server/index.js",
+    "test": "node --disable-warning=ExperimentalWarning --test server/test/api.test.js server/test/upgrade.test.js src/utils/dropEntries.test.js src/utils/dragPaths.test.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "vue": "^3.5.13",
+    "yazl": "^3.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^5.2.1",
+    "concurrently": "^9.1.0",
+    "vite": "^5.4.11"
+  }
+}
